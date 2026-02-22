@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Background Video + Audio</title>
+  <style>
+    html,body{height:100%;margin:0}
+    #bg-video{position:fixed;right:0;bottom:0;min-width:100%;min-height:100%;width:auto;height:auto;z-index:-1;object-fit:cover}
+    .overlay{position:relative;z-index:1;color:#fff;padding:20px}
+    .controls{position:fixed;left:20px;bottom:20px;z-index:2;background:rgba(0,0,0,0.45);padding:8px;border-radius:8px;backdrop-filter:blur(4px)}
+    .controls button{color:#fff;background:transparent;border:1px solid rgba(255,255,255,0.65);padding:8px 12px;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="./_Chub1na.Ge_Best_Part_Extended_256KBPS.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="./0222%20(1).mp4" type="video/mp4">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="controls">
+    <button id="playBtn">Play Audio</button>
+    <button id="muteBtn" style="margin-left:8px;">Unmute Video</button>
+  </div>
+
+  <div class="overlay">
+    <h1>Background Video + Audio</h1>
+    <p>Click "Play Audio" to start the mp4 audio (browsers require a user interaction for sound).</p>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const playBtn = document.getElementById('playBtn');
+    const video = document.getElementById('bg-video');
+    const muteBtn = document.getElementById('muteBtn');
+
+    playBtn.addEventListener('click', async () => {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          playBtn.textContent = 'Pause Audio';
+        } else {
+          audio.pause();
+          playBtn.textContent = 'Play Audio';
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? 'Unmute Video' : 'Mute Video';
+    });
+  </script>
+
+</body>
+</html>
